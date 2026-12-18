@@ -1,6 +1,6 @@
-// interactive dot matrix behind the map section: dots swell and drift away from the pointer, clicks send a ripple
+// interactive dot matrix behind the map section and the sections after the projects: dots swell and drift away from the pointer, clicks send a ripple
 (()=>{
-const sec=document.querySelector('.world'),cv=sec&&sec.querySelector('.dotbg');if(!cv)return;
+document.querySelectorAll('canvas.dotbg').forEach(cv=>{const sec=cv.parentElement;
 const g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W,H,GAP,cols,rows,mx=0,my=0,sx=0,sy=0,amp=0,want=0,vis=false,raf=0,waves=[];
 const RAD=190;
@@ -31,4 +31,4 @@ new ResizeObserver(size).observe(sec);
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)kick()}).observe(sec);
 size();
 window.__dots=()=>({amp,waves:waves.length});
-})();
+});})();

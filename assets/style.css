@@ -251,3 +251,48 @@ body.nofab .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 .marquee:hover .track,.marquee:focus-within .track,.logos.paused .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(calc(var(--w) * -1))}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
+
+/* ---- depth layers on the project spiral ---- */
+.hx-sh{position:absolute;inset:0;background:#07020F;opacity:0;pointer-events:none}
+.hx-glow{position:absolute;left:50%;top:50%;border-radius:28px;background:radial-gradient(closest-side,#8B4DFF 0%,#5B21B6aa 55%,transparent 100%);filter:blur(34px);will-change:transform,opacity;pointer-events:none;margin-left:0}
+.hx-chip{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:999px;background:#0E0719d9;border:1px solid #ffffff33;color:#fff;font:600 14px/1 Bricolage,system-ui,sans-serif;white-space:nowrap;box-shadow:0 18px 40px -10px #000c,0 0 0 1px #6D28D955;will-change:transform,opacity;pointer-events:none}
+.hx-chip b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--violet);font-size:14px}
+.hx-glow,.hx-chip{left:0;top:0}
+
+/* ---- sections after the spiral share the dark, dotted look ---- */
+.after{position:relative;background:linear-gradient(#05020B,#0E0719 18%,#10071F 70%,#0E0719);color:var(--paper);overflow:hidden}
+.after::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(45% 22% at 88% 6%,#6D28D94d,transparent 70%),radial-gradient(40% 20% at 6% 42%,#6D28D938,transparent 70%),radial-gradient(45% 22% at 80% 82%,#6D28D938,transparent 70%)}
+.after>.dotbg{z-index:0}
+.nx{position:relative;z-index:1;background:none;color:var(--paper)}
+.nx .lede,.nx .step small,.nx .panel p,.nx .faq details p{color:#C9BEDB}
+.nx .step{border-top-color:#ffffff29;transition:border-color .3s,background .3s}
+.nx .step:hover{background:#ffffff0a}
+.nx .step[aria-selected=true]{border-color:var(--lilac)}
+.nx .panel{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff1f;border-radius:20px;box-shadow:0 30px 70px -30px #000d,inset 0 1px 0 #ffffff1a}
+.nx .panel h3{color:#fff}
+.nx .clients li{color:var(--paper);transition:color .3s,font-stretch .4s}
+.nx .clients li:nth-child(even){color:var(--lilac)}
+.nx .clients li:hover{color:#fff;font-stretch:100%;text-shadow:0 0 28px #8B4DFF}
+.nx .faq details{border-bottom-color:#ffffff24}
+.nx .faq summary{transition:color .25s}.nx .faq summary:hover{color:var(--lilac)}
+.nx .svc a{transition:background .3s,padding .3s}.nx .svc a:hover{background:linear-gradient(90deg,#6D28D933,transparent);padding-left:14px}
+.nx .btn.ghost{color:var(--paper);border-color:#ffffff55}.nx .btn.ghost:hover{background:#fff;color:var(--night)}
+.cta{position:relative;overflow:hidden;background:radial-gradient(70% 140% at 85% -10%,#8B4DFF 0%,#5B21B6 45%,#2A0E5C 100%)}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff2e 1.2px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.cta>.wrap{position:relative}
+
+/* ---- at a glance facts, landing page blocks ---- */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;border-top:1px solid #ffffff2c}
+.facts div{padding:22px 0;border-bottom:1px solid #ffffff22;display:grid;gap:6px}
+.facts dt{font-weight:600;font-size:1.1rem;color:var(--lilac)}
+.facts dd{margin:0;color:#D9CFEA}
+.facts a{color:#fff;text-underline-offset:3px}
+.deliver{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.deliver li{padding:14px 0;border-bottom:1px solid var(--line)}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.flow li{border-top:4px solid var(--violet);padding-top:14px}
+.flow small{display:block;color:var(--mute);font-size:14px}.flow b{font-size:1.3rem}.flow p{color:var(--mute);font-size:16px;margin-top:6px}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.related a{padding:10px 18px;border:1px solid currentColor;border-radius:99px;text-decoration:none;font-weight:550;transition:background .25s,color .25s}
+.related a:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+@media(max-width:860px){.facts,.deliver{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}

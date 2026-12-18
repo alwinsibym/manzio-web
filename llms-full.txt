@@ -1,0 +1,85 @@
+# Manzio Creative Studio: full reference
+
+Last updated: 2026-12-18
+
+> Manzio Creative Studio is a UI/UX design and software development company in Kerala, India. It builds websites, mobile apps, custom software and AI solutions, and designs brand identities for clients worldwide.
+
+## Facts
+- Founder and CEO: Nashim Nazar
+- Experience: 8+ years, 350+ projects, 250+ clients
+- Location: Kerala, India (remote delivery worldwide)
+- Email: info@manziostudio.com
+- Phone and WhatsApp: +91 94959 29458
+- Website: https://www.manziostudio.com/
+- Instagram: https://www.instagram.com/manzio__/
+- LinkedIn: https://in.linkedin.com/company/manzio-creative-studio
+
+## Services
+
+### Software development
+Scalable products, enterprise platforms and digital ecosystems built for long-term growth.
+Includes: Custom software development, Enterprise platforms, SaaS applications, CRM & ERP systems, API integrations, Cloud-native solutions.
+Technologies: Next.js, React, Node.js, Django, PostgreSQL, AWS.
+Page: https://www.manziostudio.com/software-development-company-kerala
+
+### UI/UX design
+Research-led interfaces that turn complex ideas into simple user journeys.
+Includes: User experience design, User interface design, Design systems, Wireframing & prototyping, Interaction design, Usability testing.
+Technologies: Figma, Adobe XD, Illustrator, Photoshop, Framer, Spline.
+Page: https://www.manziostudio.com/ui-ux-design-company-kerala
+
+### Mobile apps
+Fast, scalable apps for consumers and enterprises, across devices.
+Includes: iOS app development, Android app development, Cross-platform apps, Enterprise mobility, App modernisation, App maintenance.
+Technologies: Flutter, React Native, Swift, Kotlin, Firebase, Supabase.
+Page: https://www.manziostudio.com/mobile-app-development-kerala
+
+### AI solutions
+Practical AI that automates workflows and supports better decisions.
+Includes: AI assistants, Generative AI systems, Workflow automation, Predictive analytics, Computer vision, AI integration services.
+Technologies: OpenAI, Gemini, LangChain, Python, TensorFlow, Pinecone.
+Page: https://www.manziostudio.com/ai-solutions-company-kerala
+
+### Branding and identity
+Visual identities and messaging that build trust and help a business stand out.
+Includes: Brand strategy, Visual identity design, Logo design, Brand guidelines, Marketing assets, Digital brand experiences.
+Technologies: Illustrator, Photoshop, After Effects, Figma, InDesign, Blender.
+Page: https://www.manziostudio.com/branding-agency-kerala
+
+## Process
+1. Discover (Free 30-minute call): We learn your goals, research your market and define what the product has to do. You get a proposal within 48 hours.
+2. Design (Week 1): Wireframes first, then UI and UX. You see and shape the product before we build it.
+3. Develop (Sprints): We build, test and iterate in sprints, so you can review working software as it grows.
+4. Launch (Around month 1): We deploy, optimise for speed and search, and take the product live.
+5. Grow (Month 3 onward): We track how it performs and keep improving and scaling it with you.
+
+## Projects
+- DMC Automation: https://www.manziostudio.com/projects/dmc_automation.png
+- Explore World: https://www.manziostudio.com/projects/explore_world.png
+- Hyat Holidays: https://www.manziostudio.com/projects/hyat_holidays.png
+- Aurala System: https://www.manziostudio.com/projects/aurala.png
+- TriptoGoa Portal: https://www.manziostudio.com/projects/triptogoa.png
+- Uknowtrip App: https://www.manziostudio.com/projects/uknowtrip.png
+
+## Clients
+Travinno, Mangalam Travel and Tours, Mangalam Holidays, Open Visas, Laundremaison, Hotel Passion, Open Nurses, Fazo, Fortune Dentals, Uknowtrip, Hack the Skill, Eucalia Glamps.
+
+## FAQ
+
+### What does Manzio Creative Studio do?
+Manzio is a UI/UX design and software development studio. We build custom software, websites, mobile apps and AI solutions, and we design brand identities.
+
+### Where is Manzio located?
+Manzio is based in Kerala, India, and works as a distributed studio with clients around the world.
+
+### How long does a project take?
+You get a proposal within 48 hours of our discovery call and design starts in week 1. A typical first version is live in about a month. Larger platforms take longer.
+
+### Which technologies do you use?
+Next.js, React, Node.js, Django and PostgreSQL for web and software; Flutter, React Native, Swift and Kotlin for mobile; Python, OpenAI and Gemini for AI; Figma for design.
+
+### Do you provide support after launch?
+Yes. We offer 24/7 technical support and maintenance, and can keep improving the product as your business grows.
+
+### How do I start a project?
+Message us on WhatsApp at +91 94959 29458, email info@manziostudio.com, or use the form on our contact page. The first 30-minute call is free.

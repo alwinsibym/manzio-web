@@ -34,19 +34,24 @@ if(HX){
  const P=JSON.parse($('#hx-data').textContent),n=P.length,COPIES=3,T=n*COPIES;
  const stage=$('.hx-stage',HX),scene=$('.hx-scene',HX),world=$('.hx-world',HX),nameEl=$('.hx-name',HX),count=$('.hx-count',HX),bar=$('.hx-bar i',HX);
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- let cards=[],R,CW,CH,STEP,RISE,N,p=0,goal=0,vis=false,raf=0,mx=0,my=0,tx=0,ty=0,cur=-1,vel=0;
+ let cards=[],extras=[],R,CW,CH,STEP,RISE,N,p=0,goal=0,vis=false,raf=0,mx=0,my=0,tx=0,ty=0,cur=-1,vel=0;
  function build(){
   const w=stage.clientWidth,h=stage.clientHeight,small=w<700;
   R=small?w*.55:Math.min(540,w*.36);N=small?7:12;
   CW=Math.min(small?w*.74:470,h*.62);CH=CW*.66;
   const arc=CW/R;STEP=Math.max(1.05,arc+.14);RISE=CH*.43;
-  world.textContent='';cards=[];
+  world.textContent='';cards=[];extras=[];
   for(let i=0;i<T;i++){const d=P[i%n],s=[];
    for(let k=0;k<N;k++){const e=document.createElement('div'),sw=CW/N;
     e.className='hx-slice';e.style.cssText=`width:${sw+1}px;height:${CH}px;margin:${-CH/2}px 0 0 ${-(sw+1)/2}px;background-image:url("${d.img}");background-size:${CW}px ${CH}px;background-position:${.5-k*sw}px 0`;
     if(d.ar)addShot(e,d,k);
-    world.appendChild(e);s.push({e,off:((k+.5)/N-.5)*arc})}
-   cards.push(s)}
+    const sh=document.createElement('i');sh.className='hx-sh';e.appendChild(sh);
+    world.appendChild(e);s.push({e,sh,off:((k+.5)/N-.5)*arc})}
+   cards.push(s);
+   // depth layers: a soft glow behind the card and a floating label in front of it
+   const gl=document.createElement('div');gl.className='hx-glow';gl.style.cssText=`width:${CW*1.14}px;height:${CH*1.2}px;margin:${-CH*.6}px 0 0 ${-CW*.57}px`;
+   const ch=document.createElement('div');ch.className='hx-chip';ch.innerHTML=`<span>${d.name}</span><b aria-hidden="true">↗</b>`;ch.style.cssText=`margin:${CH/2-58}px 0 0 ${-CW/2+16}px`;
+   world.append(gl,ch);extras.push({gl,ch})}
  }
  // the real project screenshot, cropped into the cover's browser window
  function addShot(e,d,k){const sw=CW/N,x0=k*sw-.5,wx=CW*110/1200,ww=CW*980/1200,wy=CH*188/792,wh=CH-wy;
@@ -63,10 +68,14 @@ if(HX){
   const P0=p+n; // start on the middle copy so there are screens above and below
   world.style.transform=`translateZ(${-R*.35}px) rotateX(${-7+ty*7}deg) rotateY(${tx*10}deg) rotateZ(${calm?0:Math.max(-5,Math.min(5,vel*45))}deg)`;
   cards.forEach((s,i)=>{const d=i-P0,a=d*STEP,y=d*RISE,fade=Math.max(0,Math.min(1,(5.2-Math.abs(d))/1.6));
-   for(const {e,off} of s){const t=a+off,f=(Math.cos(a)+1)/2;
+   for(const {e,sh,off} of s){const t=a+off,f=(Math.cos(a)+1)/2;
     e.style.visibility=fade?'visible':'hidden';if(!fade)continue;
     e.style.opacity=(fade*(.1+.9*f*f)).toFixed(3);
-    e.style.transform=`translate3d(0,${y}px,${-R}px) rotateY(${t}rad) translateZ(${R}px)`}});
+    sh.style.opacity=Math.min(.62,(1-Math.cos(t))*.5).toFixed(3);
+    e.style.transform=`translate3d(0,${y}px,${-R}px) rotateY(${t}rad) translateZ(${R}px)`}
+   const {gl,ch}=extras[i],f=(Math.cos(a)+1)/2,vf=fade?'visible':'hidden';gl.style.visibility=ch.style.visibility=vf;
+   if(fade){gl.style.opacity=(fade*f*f*f*.85).toFixed(3);gl.style.transform=`translate3d(0,${y+CH*.06}px,${-R}px) rotateY(${a}rad) translateZ(${R-70}px)`;
+    ch.style.opacity=(fade*Math.pow(f,5)).toFixed(3);ch.style.transform=`translate3d(${tx*-18}px,${y}px,${-R}px) rotateY(${a}rad) translateZ(${R+64}px)`}});
   const k=((Math.round(p)%n)+n)%n;
   if(k!==cur){cur=k;nameEl.classList.add('swap');setTimeout(()=>{nameEl.textContent=P[cur].name;nameEl.classList.remove('swap')},calm?0:180);count.textContent=`Project ${k+1} of ${n}`}
  }
@@ -113,12 +122,14 @@ const hx=$('.helix');if(hx)new IntersectionObserver(([e])=>document.body.classLi
 if(fine&&!calm){
  // cursor ring
  const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');c.innerHTML='<b><span></span></b>';document.body.append(c);
- const lab=c.querySelector('span');let x=0,y=0,cx=0,cy=0,run=0;
+ const lab=c.querySelector('span');let x=0,y=0,cx=0,cy=0,run=0,hint=null,ht=0;const seen=new WeakMap();
  const tick=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;run=Math.hypot(x-cx,y-cy)>.2?requestAnimationFrame(tick):0};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!c.classList.contains('on')){cx=x;cy=y;c.classList.add('on')}
   const l=e.target.closest&&e.target.closest('[data-cur]'),k=e.target.closest&&e.target.closest('a,button,summary,label,input,textarea');
-  c.dataset.s=l?'label':k?'link':'';lab.textContent=l?l.dataset.cur:'';if(!run)run=requestAnimationFrame(tick)},{passive:true});
- addEventListener('pointerdown',()=>c.dataset.s=c.dataset.s?c.dataset.s:'down');addEventListener('pointerup',()=>{if(c.dataset.s==='down')c.dataset.s=''});
+  // "Drag"/"View" hint: shown once per section, for ~2s after the pointer first enters it, then never again
+  if(l&&!seen.has(l)){seen.set(l,1);hint=l;lab.textContent=l.dataset.cur;clearTimeout(ht);ht=setTimeout(()=>{hint=null;c.dataset.s='';lab.textContent=''},2200)}
+  c.dataset.s=hint&&l===hint?'label':k?'link':'';if(!c.dataset.s)lab.textContent='';if(!run)run=requestAnimationFrame(tick)},{passive:true});
+ addEventListener('pointerdown',()=>{if(hint){hint=null;clearTimeout(ht);c.dataset.s='';lab.textContent=''}});
  document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
  // magnetic buttons
  $$('.btn,.ctl,.fab').forEach(b=>{b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});

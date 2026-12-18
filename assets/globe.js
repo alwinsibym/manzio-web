@@ -9,16 +9,24 @@ const home=pins[0].v;
 const arcs=pins.slice(1).map(p=>{const b=p.v,dot=Math.min(1,home[0]*b[0]+home[1]*b[1]+home[2]*b[2]),o=Math.acos(dot),s=Math.sin(o),pts=[];
  for(let i=0;i<=48;i++){const t=i/48,x=s<1e-6?1-t:Math.sin((1-t)*o)/s,y=s<1e-6?t:Math.sin(t*o)/s,h=1+Math.sin(Math.PI*t)*Math.min(.32,o*.2+.015);
   pts.push([0,1,2].map(k=>(x*home[k]+y*b[k])*h));}return{p,pts}});
-let yaw=-60*D,pitch=18*D,zoom=1,target=null,sel=null,W,H,R,idle=0,vis=false,raf=0,engaged=false;
+let yaw=-72*D,pitch=18*D,zoom=1,target=null,sel=null,W,H,R,idle=0,vis=false,raf=0,engaged=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SPIN=5.5*D,HOME=18*D;let vel=calm?0:SPIN,pvel=0,lastT=0,dragV=0,dragP=0,lastMove=0,v0=0;
 function rot(v){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const x=v[0]*cy+v[2]*sy,z=-v[0]*sy+v[2]*cy;return[x,v[1]*cp-z*sp,v[1]*sp+z*cp]}
 function size(){const d=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 let lastCur=null,popAt=0;
 function draw(now){
  raf=vis?requestAnimationFrame(draw):0;
- if(target){let dy=target.yaw-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));yaw+=dy*.08;pitch+=(target.pitch-pitch)*.08;if(Math.abs(dy)<.002)target=null}
- else if(!calm&&!sel&&!ptr.size&&now-idle>1500)yaw+=.0016;
+ const dt=Math.min(.05,Math.max(0,(now-lastT)/1000));lastT=now;
+ if(target){let dy=target.yaw-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const k=1-Math.exp(-dt*5);yaw+=dy*k;pitch+=(target.pitch-pitch)*k;vel=pvel=0;if(Math.abs(dy)<.002)target=null}
+ else if(!ptr.size){
+  // earth-like: constant base spin; after a fling the speed eases back to it, never stops dead
+  const base=(calm||sel)?0:SPIN;vel+=(base-vel)*(1-Math.exp(-dt/(Math.abs(vel)>SPIN*1.5?1.4:1.1)));
+  yaw+=vel*dt;
+  pvel*=Math.exp(-dt/.7);pitch=Math.max(-1.3,Math.min(1.3,pitch+pvel*dt));
+  if(!sel&&!calm&&now-idle>2200&&Math.abs(pvel)<.02)pitch+=(HOME-pitch)*(1-Math.exp(-dt/2.4));
+ }
  R=Math.min(W,H)*(W<600?.45:.41)*zoom;const cx=W/2,cy=H/2;
  ctx.clearRect(0,0,W,H);
  // glass body: clear in the middle, light gathers at the rim
@@ -80,16 +88,21 @@ function pick(p,fly){sel=p;idle=performance.now();
  chips.forEach(c=>c.setAttribute('aria-pressed',p&&pins[+c.dataset.pin]===p));
  if(p&&fly)target={yaw:-p.lng*D,pitch:p.lat*D};}
 chips.forEach(c=>c.addEventListener('click',()=>{const p=pins[+c.dataset.pin];pick(sel===p?null:p,true)}));
-const ptr=new Map();let moved=0,pd=0;
+const ptr=new Map();let moved=0,pd=0,pinched=false;
 const Z=f=>{zoom=Math.max(.7,Math.min(2.6,zoom*f));idle=performance.now()};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;target=null;engaged=true;pd=0});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!ptr.size){v0=vel;dragV=dragP=0;pinched=false}ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;target=null;engaged=true;pd=0;lastMove=performance.now()});
 cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;
  const n=[e.clientX,e.clientY];ptr.set(e.pointerId,n);
- if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)Z(d/pd);pd=d;moved=99;return}
- const dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.006/zoom;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*.006/zoom));idle=performance.now()});
+ if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)Z(d/pd);pd=d;moved=99;pinched=true;dragV=dragP=0;return}
+ const dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);const ay=dx*.006/zoom,ap=dy*.006/zoom,t=performance.now(),dtm=Math.max(4,t-lastMove);lastMove=t;
+ yaw+=ay;pitch=Math.max(-1.3,Math.min(1.3,pitch+ap));dragV=dragV*.6+(ay/dtm*1000)*.4;dragP=dragP*.6+(ap/dtm*1000)*.4;idle=t});
 const up=e=>{if(e.type==='pointerup'&&moved<6){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   let best=null,bd=22;for(const p of pins){if(!p.on)continue;let d=Math.hypot(p.x-x,p.y-y);if(p.hit&&p===(sel||pins[0]))d=Math.min(d,Math.hypot(p.hit[0]-x,p.hit[1]-y));if(d<bd){bd=d;best=p}}pick(best,false)}
- ptr.delete(e.pointerId);pd=0;idle=performance.now()};
+ ptr.delete(e.pointerId);pd=0;idle=performance.now();
+ if(!ptr.size){
+  if(moved<6)vel=v0;
+  else if(!pinched&&!calm){const held=performance.now()-lastMove>90,cl=(v,m)=>Math.max(-m,Math.min(m,v));vel=held?0:cl(dragV*.8,5);pvel=held?0:cl(dragP*.8,3)}
+  dragV=dragP=0}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // wheel zooms only after the globe has been clicked, so it never traps page scrolling
 cv.addEventListener('wheel',e=>{if(!engaged&&!e.ctrlKey)return;e.preventDefault();Z(Math.exp(-e.deltaY*.0012))},{passive:false});
@@ -97,8 +110,8 @@ box.addEventListener('pointerleave',()=>engaged=false);
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){e.preventDefault();target=null;yaw+=k[0];pitch+=k[1];idle=performance.now()}else if(e.key==='+'||e.key==='=')Z(1.2);else if(e.key==='-')Z(1/1.2)});
 document.getElementById('zin').onclick=()=>Z(1.25);
 document.getElementById('zout').onclick=()=>Z(.8);
-document.getElementById('zreset').onclick=()=>{zoom=1;pick(null);target={yaw:-60*D,pitch:18*D}};
+document.getElementById('zreset').onclick=()=>{zoom=1;pick(null);target={yaw:-72*D,pitch:18*D}};
 new ResizeObserver(size).observe(box);size();
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw)}).observe(box);
-window.__globe=()=>({yaw,pitch,zoom,sel:sel&&sel.name});
+window.__globe=()=>({yaw,pitch,zoom,vel,sel:sel&&sel.name});
 })();
