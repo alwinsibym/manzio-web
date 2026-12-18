@@ -1,0 +1,38 @@
+# Manzio Creative Studio
+
+> UI/UX design and software development studio based in Kerala, India, working with clients worldwide.
+
+Founder: Nashim Nazar. 8+ years, 350+ projects, 250+ clients.
+Contact: info@manziostudio.com, +91 94959 29458
+
+## Services
+- [Software development](https://www.manziostudio.com/services#software): Scalable products, enterprise platforms and digital ecosystems built for long-term growth.
+- [UI/UX design](https://www.manziostudio.com/services#ui-ux): Research-led interfaces that turn complex ideas into simple user journeys.
+- [Mobile apps](https://www.manziostudio.com/services#mobile): Fast, scalable apps for consumers and enterprises, across devices.
+- [AI solutions](https://www.manziostudio.com/services#ai): Practical AI that automates workflows and supports better decisions.
+- [Branding and identity](https://www.manziostudio.com/services#branding): Visual identities and messaging that build trust and help a business stand out.
+
+## Pages
+- [Work](https://www.manziostudio.com/work)
+- [About](https://www.manziostudio.com/about)
+- [Contact](https://www.manziostudio.com/contact)
+
+## FAQ
+
+### What does Manzio Creative Studio do?
+Manzio is a UI/UX design and software development studio. We build custom software, websites, mobile apps and AI solutions, and we design brand identities.
+
+### Where is Manzio located?
+Manzio is based in Kerala, India, and works as a distributed studio with clients around the world.
+
+### How long does a project take?
+You get a proposal within 48 hours of our discovery call and design starts in week 1. A typical first version is live in about a month. Larger platforms take longer.
+
+### Which technologies do you use?
+Next.js, React, Node.js, Django and PostgreSQL for web and software; Flutter, React Native, Swift and Kotlin for mobile; Python, OpenAI and Gemini for AI; Figma for design.
+
+### Do you provide support after launch?
+Yes. We offer 24/7 technical support and maintenance, and can keep improving the product as your business grows.
+
+### How do I start a project?
+Message us on WhatsApp at +91 94959 29458, email info@manziostudio.com, or use the form on our contact page. The first 30-minute call is free.
